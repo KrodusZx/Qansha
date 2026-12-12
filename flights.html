@@ -49,7 +49,7 @@
 <nav class="bottom-nav" aria-label="Разделы Qansha Flights"><button data-tab="flights" class="active" type="button"><span>✈</span>Мои рейсы</button><button data-tab="assistant" type="button"><span>◈</span>Помощник</button><button data-tab="passport" type="button"><span>▤</span>Паспорт</button></nav>
 </div>
 <dialog id="flightDialog" class="sheet"><form method="dialog" id="flightForm">
-  <div class="sheet-title"><div><span class="kicker">НОВЫЙ ПЕРЕЛЁТ</span><h2>Добавить рейс</h2></div><button class="icon-btn" value="cancel" aria-label="Закрыть" formnovalidate>×</button></div>
+  <div class="sheet-title"><div><span class="kicker">НОВЫЙ ПЕРЕЛЁТ</span><h2>Добавить рейс</h2></div><button type="button" id="closeFlightDialog" class="icon-btn" aria-label="Закрыть">×</button></div>
   <p class="hint">Вводи расписание самостоятельно. Мы не получаем реальный статус рейса от авиакомпании.</p>
   <div class="form-grid"><label>Авиакомпания / код рейса<input name="number" maxlength="20" placeholder="KC 268" required autocomplete="off"></label>
   <label>Название авиакомпании<input name="airline" maxlength="70" placeholder="Air Astana" autocomplete="off"></label>
