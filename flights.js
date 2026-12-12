@@ -203,7 +203,7 @@ function init(){
  read();initZones();render();updatePermission();initChecklist();
  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
  $('addFlight').addEventListener('click',()=>openEditor());$('addTop').addEventListener('click',()=>openEditor());
- $('flightForm').addEventListener('submit',submitFlight);$('deleteFlight').addEventListener('click',deleteRecord);
+ $('flightForm').addEventListener('submit',submitFlight);$('closeFlightDialog').addEventListener('click',()=>$('flightDialog').close());$('deleteFlight').addEventListener('click',deleteRecord);
  for(const id of ['upcoming','past'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-flight]');if(b)openEditor(b.dataset.flight)});
  $('enableAlerts').addEventListener('click',askNotifications);$('testAlert').addEventListener('click',async()=>{const ok=await showLocal('Qansha Flights','Тестовое уведомление. Реальное отслеживание рейса пока не подключено.');notifyText(ok?'Тестовое уведомление отправлено':'Разреши уведомления и открой приложение с главного экрана iPhone')});
  $('exportData').addEventListener('click',exportData);$('importData').addEventListener('change',importData);
