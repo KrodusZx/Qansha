@@ -1,0 +1,23 @@
+{
+  "id": "/flights.html",
+  "name": "Qansha Flights — Мои рейсы",
+  "short_name": "Qansha Flights",
+  "description": "Личный журнал перелётов, пересадки и напоминания",
+  "start_url": "/flights.html",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "background_color": "#090d16",
+  "theme_color": "#090d16",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/flight-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

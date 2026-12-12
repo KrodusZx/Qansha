@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d16"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Qansha Flights — личный журнал перелётов, напоминания, пересадки и карта путешествий.">
+<title>Qansha Flights — Мои рейсы</title>
+<link rel="manifest" href="/flights.webmanifest"><link rel="icon" href="/flight-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/flight-icon.svg">
+<link rel="stylesheet" href="/flights.css"><script src="/flights.js" defer></script>
+</head><body>
+<div class="app">
+<header class="top">
+  <a class="back" href="/" aria-label="Вернуться на Qansha?">‹ <span>Qansha?</span></a>
+  <div class="brand"><span class="brand-mark">✦</span> <b>Qansha <em>Flights</em></b></div>
+  <button type="button" class="icon-btn" id="addTop" aria-label="Добавить перелёт">＋</button>
+</header>
+<main>
+<section class="tab-content" id="flightsTab">
+  <div class="globe-stage" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="globe"><div class="planet-glow"></div><div class="grid-lat"></div><div class="grid-long"></div><svg viewBox="0 0 360 280" preserveAspectRatio="xMidYMid meet" class="routes" id="routeMap"><path d="M18 170 Q184 80 340 170" stroke="#5daafc" stroke-width="2.7" fill="none" opacity=".85"/><circle cx="18" cy="170" r="5"/><circle cx="340" cy="170" r="5"/></svg><span class="planet-label">THE WORLD IS YOURS</span></div>
+  </div>
+  <div class="floating-panel">
+  <div class="panel-heading"><div><span class="kicker">ТВОИ ПУТЕШЕСТВИЯ</span><h1>Мои рейсы</h1></div><button id="addFlight" class="primary compact" type="button">+ Рейс</button></div>
+  <p class="subtitle">Расписание и напоминания в одном месте. Статусы не являются данными авиакомпании.</p>
+  <div class="section-top"><h2>Предстоящие</h2><span id="upcomingCount" class="pill">0</span></div>
+  <div id="upcoming" class="flight-list" aria-live="polite"></div>
+  <div class="section-top"><h2>История</h2><span id="pastCount" class="pill">0</span></div>
+  <div id="past" class="flight-list"></div>
+  </div>
+</section>
+<section class="tab-content" id="assistantTab" hidden>
+  <div class="inside-top"><span class="kicker">QANSHA ASSISTANT</span><h1>Моя поездка</h1><p>Чек-лист перед полётом и время пересадок.</p></div>
+  <div class="glass-block"><div class="section-top"><h2>Напоминания</h2></div><p>Приложение показывает напоминания, пока оно открыто. Для уведомлений при закрытом приложении понадобится подключить серверный Web Push.</p><button class="primary" id="enableAlerts" type="button">Разрешить уведомления</button><button class="secondary" id="testAlert" type="button">Тестовое уведомление</button><div id="permissionText" class="hint" aria-live="polite"></div></div>
+  <div class="glass-block"><h2>Пересадки</h2><div id="connections"></div></div>
+  <div class="glass-block"><h2>Перед аэропортом</h2><div class="checklist">
+    <label><input type="checkbox" data-check="passport"> Паспорт и необходимые визы</label>
+    <label><input type="checkbox" data-check="ticket"> Билет, бронирование и терминал</label>
+    <label><input type="checkbox" data-check="baggage"> Багаж и правила авиакомпании</label>
+    <label><input type="checkbox" data-check="transport"> Время дороги до аэропорта</label>
+  </div></div>
+</section>
+<section class="tab-content" id="passportTab" hidden>
+  <div class="inside-top"><span class="kicker">YOUR TRAVEL STORY</span><h1>Flight Passport</h1><p>Твоя личная карта путешествий.</p></div>
+  <div class="passport-card"><div class="passport-top"><span>QANSHA · PASSPORT</span><span>✦</span></div><div class="passport-stats"><div><small>РЕЙСЫ</small><strong id="passportFlights">0</strong></div><div><small>РАССТОЯНИЕ</small><strong id="passportKm">0 км</strong></div><div><small>АЭРОПОРТЫ</small><strong id="passportAirports">0</strong></div><div><small>АВИАКОМПАНИИ</small><strong id="passportAirlines">0</strong></div></div><div class="passport-footer">FLIGHTS · ROUTES · MEMORIES</div></div>
+  <div class="glass-block"><h2>Мои маршруты</h2><div id="passportRoutes" class="passport-routes"></div></div>
+  <div class="glass-block"><h2>Мои данные</h2><p>Рейсы сохраняются только в браузере на этом устройстве. Сохрани резервную копию, прежде чем очищать данные браузера.</p><button type="button" class="secondary" id="exportData">Экспортировать рейсы</button><label class="import-btn">Импортировать JSON <input id="importData" type="file" accept="application/json,.json"></label></div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Разделы Qansha Flights"><button data-tab="flights" class="active" type="button"><span>✈</span>Мои рейсы</button><button data-tab="assistant" type="button"><span>◈</span>Помощник</button><button data-tab="passport" type="button"><span>▤</span>Паспорт</button></nav>
+</div>
+<dialog id="flightDialog" class="sheet"><form method="dialog" id="flightForm">
+  <div class="sheet-title"><div><span class="kicker">НОВЫЙ ПЕРЕЛЁТ</span><h2>Добавить рейс</h2></div><button type="button" id="closeFlightDialog" class="icon-btn" aria-label="Закрыть">×</button></div>
+  <p class="hint">Вводи расписание самостоятельно. Мы не получаем реальный статус рейса от авиакомпании.</p>
+  <div class="form-grid"><label>Авиакомпания / код рейса<input name="number" maxlength="20" placeholder="KC 268" required autocomplete="off"></label>
+  <label>Название авиакомпании<input name="airline" maxlength="70" placeholder="Air Astana" autocomplete="off"></label>
+  <label>Откуда (IATA)<input name="from" maxlength="3" minlength="3" pattern="[A-Za-z]{3}" placeholder="PEK" required autocapitalize="characters"></label>
+  <label>Куда (IATA)<input name="to" maxlength="3" minlength="3" pattern="[A-Za-z]{3}" placeholder="ALA" required autocapitalize="characters"></label>
+  <label>Вылет — местное время аэропорта<input name="depart" type="datetime-local" required></label>
+  <label>UTC-смещение аэропорта вылета<select name="departTz" id="departTz" required></select></label>
+  <label>Прилёт — местное время аэропорта<input name="arrive" type="datetime-local" required></label>
+  <label>UTC-смещение аэропорта прилёта<select name="arriveTz" id="arriveTz" required></select></label>
+  <label>Регистрация открывается за (ч.)<input name="checkinHours" type="number" min="1" max="168" step="1" value="24" required></label>
+  <label>Посадка начинается за (мин.)<input name="boardingMinutes" type="number" min="10" max="180" step="5" value="45" required></label>
+  <label>Терминал (если известен)<input name="terminal" maxlength="12" placeholder="T2"></label>
+  <label>Выход (если известен)<input name="gate" maxlength="10" placeholder="B12"></label></div>
+  <p class="hint">Время регистрации и посадки — только ориентир, установленный тобой. Проверь фактическое время у авиакомпании. Не вводи номер бронирования, паспорт или другие конфиденциальные данные.</p>
+  <div class="sheet-actions"><button type="button" id="deleteFlight" class="danger" hidden>Удалить</button><button type="submit" value="save" class="primary">Сохранить рейс</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>

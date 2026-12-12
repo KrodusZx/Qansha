@@ -18,7 +18,7 @@
 <body>
  <header class="topbar">
   <a class="brand" href="#top" aria-label="Qansha, наверх" data-i18n-aria="homeAria"><span class="brand-icon">Q</span><span><b>Qansha<span>?</span></b><small class="brand-latin">Qansha? — Bir jauap</small><small class="brand-local" data-i18n="tagline">Сколько? — Один ответ</small></span></a>
-  <nav class="main-nav" aria-label="Навигация" data-i18n-aria="navAria"><a href="#planner" data-i18n="navPlanner">План поездки</a><a href="#compare" data-i18n="navCompare">Сравнить</a><a href="#cities" data-i18n="navCities">Города</a></nav>
+  <nav class="main-nav" aria-label="Навигация" data-i18n-aria="navAria"><a href="#planner" data-i18n="navPlanner">План поездки</a><a href="#compare" data-i18n="navCompare">Сравнить</a><a href="#cities" data-i18n="navCities">Города</a><a href="/flights.html" class="flights-link">✈ Мои рейсы</a></nav>
   <div class="header-controls"><div class="currency-control"><span data-i18n="currencyLabel">Валюта</span><button id="currencyButton" type="button" aria-expanded="false" aria-controls="currencyOptions" aria-label="Валюта: ₸ KZT">₸ KZT</button><div id="currencyOptions" class="currency-menu" role="group" aria-label="Валюта" data-i18n-aria="currencyLabel" hidden><button type="button" data-currency="KZT">₸ KZT</button><button type="button" data-currency="USD">$ USD</button><button type="button" data-currency="RUB">₽ RUB</button><button type="button" data-currency="CNY">¥ CNY</button><button type="button" data-currency="UZS">UZS</button><button type="button" data-currency="TJS">TJS</button><button type="button" data-currency="KGS">KGS</button><button type="button" data-currency="EUR">€ EUR</button></div></div><div class="language" role="group" aria-label="Язык" data-i18n-aria="langAria"><button data-lang="kk">ҚАЗ</button><button data-lang="ru" class="active">РУС</button><button data-lang="en">EN</button></div></div>
  </header>
  <main id="top">
@@ -36,6 +36,8 @@
    <p id="profileEstimateNote" class="data-note" data-i18n="estimateNote">Тип оценки и её происхождение указаны ниже.</p><p id="profileSource" class="source-note"></p>
   </section>
   <section id="noData" class="no-data" hidden><div class="no-data-icon">⌖</div><h2 id="noDataTitle"></h2><p data-i18n="noDataText">Город найден в справочнике, но цены для него ещё не собраны. Мы не подставляем чужие или выдуманные цифры.</p></section>
+
+  <section class="flights-promo" aria-label="Qansha Flights" style="margin:24px auto;padding:22px 24px;max-width:1150px;border-radius:22px;background:linear-gradient(120deg,#182844,#172b35);color:#f5f9ff;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><strong style="font-size:20px">✈ Qansha Flights</strong><p style="margin:7px 0 0;color:#c3d5ea;font-size:14px">Мои рейсы · пересадки · напоминания · паспорт путешественника</p></div><a href="/flights.html" style="padding:12px 18px;border-radius:12px;background:#6dc3ff;color:#0c2138;font-weight:800">Открыть мои рейсы ↗</a></section>
 
   <section id="planner" class="planner-section">
    <div class="section-heading"><div><span class="eyebrow" data-i18n="plannerEyebrow">ПЛАНИРОВЩИК ПОЕЗДКИ</span><h2 data-i18n="plannerTitle">Сколько уйдёт на поездку?</h2><p data-i18n="plannerIntro">Укажи цену билетов и отеля. Мы добавим ориентир повседневных расходов и сравним итог с твоим бюджетом.</p></div></div>
